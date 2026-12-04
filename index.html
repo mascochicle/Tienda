@@ -24,15 +24,13 @@
 <a data-nid="general" href="tablero.html">General</a>
 <a data-nid="ventas" href="ventas.html">Ventas</a>
 <a data-nid="gastos" href="gastos.html">Gastos</a>
-<a data-nid="rotacion" href="rotacion.html">Rotación</a>
-<a data-nid="equilibrio" href="equilibrio.html">Equilibrio</a>
+<a data-nid="herramientas" href="herramientas.html">🔒 Herramientas</a>
 <span id="navrb" title="Reordenar menú">⠿ reordenar</span>
 </nav>
-<div id="navtools"><a href="herramientas.html">🔒 Herramientas del dueño</a></div>
 <script>
 (function(){
   var nav=document.getElementById("nav"); if(!nav) return;
-  var rb=document.getElementById("navrb"), KEY="navOrder_v2", reord=false;
+  var rb=document.getElementById("navrb"), KEY="navOrder_v3", reord=false;
   function links(){ return [].slice.call(nav.querySelectorAll("a[data-nid]")); }
   try{ var s=JSON.parse(localStorage.getItem(KEY)||"null"); if(s&&s.length) s.forEach(function(id){ var a=nav.querySelector('a[data-nid="'+id+'"]'); if(a) nav.insertBefore(a, rb); }); }catch(e){}
   function save(){ try{ localStorage.setItem(KEY, JSON.stringify(links().map(function(a){return a.dataset.nid;}))); }catch(e){} }
@@ -80,7 +78,8 @@ body{background:var(--bg);color:var(--ink);font-family:-apple-system,"Segoe UI",
 header h1{font-size:22px;margin:0;font-weight:650;}
 header p{margin:6px 0 0;color:var(--sub);font-size:14px;}
 .kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
-.kpi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;}
+.kpi{display:block;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;text-decoration:none;color:var(--ink);}
+a.kpi:hover{border-color:var(--acc);}
 .kpi .l{font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--sub);font-weight:600;}
 .kpi .v{font-size:22px;font-weight:650;margin-top:2px;font-variant-numeric:tabular-nums;}
 .tarjetas{display:grid;grid-template-columns:1fr 1fr;gap:11px;align-items:stretch;}
@@ -101,30 +100,29 @@ footer{font-size:11.5px;color:var(--sub);text-align:center;}
 <div class="wrap">
   <header>
     <h1>🏪 Tienda — Panel de resultados</h1>
-    <p>Minisuper "X" · corte del 4 de diciembre 2026 · los datos se actualizan cada semana</p>
+    <p>Datos actualizados al viernes 4 de diciembre de 2026 a las 11:53 a. m.</p>
   </header>
 
   <!-- KPI de la portada: los rellena build_web.py desde tablero_data.json + el log de inventario.
        ANTES estaban escritos a mano y se quedaban viejos (Marco, 21-jul-2026: "en inicio no se
        actualizó"). NO teclear valores aquí: cambiar el cálculo en build_web.py. -->
   <div class="kpis">
-    <div class="kpi"><div class="l">Venta diciembre (al día 4)</div><div class="v">$71,374</div></div>
-    <div class="kpi"><div class="l">Utilidad operativa diciembre (al 4)</div><div class="v">$15,354</div></div>
-    <div class="kpi"><div class="l">Venta 2026 (ene a hoy)</div><div class="v">$11.05M</div></div>
-    <div class="kpi"><div class="l">Inventario actual</div><div class="v">$590,953</div></div>
+    <a class="kpi" href="ventas.html#totV"><div class="l">Ventas diciembre (al día 4)</div><div class="v">$74,290</div></a>
+    <a class="kpi" href="ventas.html#totO"><div class="l">Utilidad operativa diciembre (al 4)</div><div class="v">$16,056</div></a>
+    <a class="kpi" href="ventas.html#totV~acum"><div class="l">Ventas 2026 (ene a hoy)</div><div class="v">$11.06M</div></a>
+    <a class="kpi" href="tablero.html#inv"><div class="l">Inventario actual</div><div class="v">$590,480</div></a>
   </div>
-  <p class="notakpi"><b>Utilidad operativa</b> = venta − costo de la mercancía − gastos del negocio. Es decir, ya trae los gastos descontados (no es la bruta). No incluye impuestos. La utilidad <b>bruta</b> del mismo periodo la ves en <a href="ventas.html">Ventas y utilidades</a>.</p>
 
   <div class="tarjetas">
     <a class="tarjeta" href="tablero.html"><b>📊 General</b><span>Inventario vs óptimo, venta y margen mes a mes, y los subgrupos que más venden este mes.</span></a>
     <a class="tarjeta" href="ventas.html"><b>📈 Ventas y utilidades</b><span>Utilidad bruta y operativa por periodo, ventas por familia, y el corte de día vs noche.</span></a>
     <a class="tarjeta" href="gastos.html"><b>💸 Gastos operativos</b><span>En qué se va el dinero: gasto sobre venta con semáforo, focos rojos automáticos, y cada categoría se abre para ver a quién se le pagó.</span></a>
-    <a class="tarjeta" href="rotacion.html"><b>⏱️ Rotación y recuperación</b><span>Qué tan rápido trabaja el dinero invertido en cada familia y dónde está congelado.</span></a>
-    <a class="tarjeta" href="equilibrio.html"><b>⚖️ Punto de equilibrio</b><span>Costos fijos vs variables y cuánto hay que vender para no perder.</span></a>
+    <a class="tarjeta" href="herramientas.html"><b>🔒 Herramientas</b><span>Compras, inventario, auditorías, rotación, equilibrio y lo demás. Solo entra quien tiene permiso.</span></a>
   </div>
 
-  <footer>Página informativa para socios · datos del sistema de punto de venta · cifras a precio de venta salvo indicación</footer>
+  <footer>Datos extraídos del sistema Venta Fácil</footer>
 </div>
 
+<script>window.addEventListener("load",function(){var h=location.hash.slice(1).split("~")[0];if(!h||h=="inv")return;var e=document.getElementById(h);if(!e)return;var t=e.closest(".card")||e;var ir=function(){t.scrollIntoView({block:"start"});};setTimeout(ir,250);setTimeout(ir,900);});if(location.hash)try{history.scrollRestoration="manual";}catch(e){}</script>
 </body>
 </html>

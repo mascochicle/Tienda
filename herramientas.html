@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<title>Herramientas del dueño — Tienda</title>
+<title>Herramientas — Tienda</title>
 </head>
 <body>
 <style>
@@ -24,15 +24,13 @@
 <a data-nid="general" href="tablero.html">General</a>
 <a data-nid="ventas" href="ventas.html">Ventas</a>
 <a data-nid="gastos" href="gastos.html">Gastos</a>
-<a data-nid="rotacion" href="rotacion.html">Rotación</a>
-<a data-nid="equilibrio" href="equilibrio.html">Equilibrio</a>
+<a data-nid="herramientas" href="herramientas.html">🔒 Herramientas</a>
 <span id="navrb" title="Reordenar menú">⠿ reordenar</span>
 </nav>
-<div id="navtools"><a href="herramientas.html">🔒 Herramientas del dueño</a></div>
 <script>
 (function(){
   var nav=document.getElementById("nav"); if(!nav) return;
-  var rb=document.getElementById("navrb"), KEY="navOrder_v2", reord=false;
+  var rb=document.getElementById("navrb"), KEY="navOrder_v3", reord=false;
   function links(){ return [].slice.call(nav.querySelectorAll("a[data-nid]")); }
   try{ var s=JSON.parse(localStorage.getItem(KEY)||"null"); if(s&&s.length) s.forEach(function(id){ var a=nav.querySelector('a[data-nid="'+id+'"]'); if(a) nav.insertBefore(a, rb); }); }catch(e){}
   function save(){ try{ localStorage.setItem(KEY, JSON.stringify(links().map(function(a){return a.dataset.nid;}))); }catch(e){} }
@@ -101,7 +99,7 @@ footer{font-size:11.5px;color:var(--sub);text-align:center;}
        para SALTAR a una herramienta, no para leer. El dato de privacidad sigue vivo donde importa —
        en los comentarios de los generadores y en [[feedback-sensible-va-completo-a-privado]]. -->
   <header>
-    <h1>🔒 Herramientas del dueño</h1>
+    <h1>🔒 Herramientas</h1>
   </header>
 
   <!-- 17-ago-2026: se quitó un `<div class="bar">` VACÍO que quedó suelto desde el 5-ago, cuando se
@@ -110,12 +108,15 @@ footer{font-size:11.5px;color:var(--sub);text-align:center;}
        no hace falta»*. La barra de ⠿ reordenar NO era ésta: la pone `reordenar.py` con su propia
        clase (.rd-bar) justo antes de #tools. -->
   <div id="tools">
+    <a class="tarjeta" data-id="auditorvf" href="https://claude.ai/artifact/nodo-auditor-vf" target="_blank" rel="noopener noreferrer"><b>🕵️ Auditor de Venta Fácil</b><span>Lo que la caja anota sola: cambios por fuera del programa que no son subidas nuestras, cambios desde el Administrador e intentos sin clave.</span></a>
     <a class="tarjeta" data-id="compras" href="https://claude.ai/code/artifact/65054ab9-c9e9-4243-9a70-e6168bdb23f9" target="_blank" rel="noopener noreferrer"><b>🛒 Compras</b><span>Qué resurtir, por producto. Toca uno para ver su gráfica de costo vs precio y el margen.</span></a>
     <a class="tarjeta" data-id="inv" href="https://claude.ai/code/artifact/8041115c-e1a5-44d0-baa3-d64de1acd750" target="_blank" rel="noopener noreferrer"><b>📦 Inventario</b><span>Qué tienes y cuánto vale, por subgrupo. Buscador, productos proyecto y el recargo de noche sugerido.</span></a>
     <a class="tarjeta" data-id="audc" href="https://claude.ai/code/artifact/85671dd4-d0b4-4b47-90b8-2ad8e3b1b5ba" target="_blank" rel="noopener noreferrer"><b>🔍 Auditoría de cortes</b><span>¿Entró al sistema todo lo del corte, al costo correcto? Cuadre por folio y por día.</span></a>
     <a class="tarjeta" data-id="audp" href="https://claude.ai/code/artifact/beb28756-5018-406a-a59d-248855de100a" target="_blank" rel="noopener noreferrer"><b>🏷️ Auditoría de precios</b><span>¿Ya subiste los precios del plan? Y quién quedó mal preciado.</span></a>
     <a class="tarjeta" data-id="folio" href="https://claude.ai/code/artifact/dfa81d33-d226-4458-a6b9-1842435cab2f" target="_blank" rel="noopener noreferrer"><b>🎫 Buscar folio</b><span>¿No salió el folio por un fallo? Escribe qué compraron y aquí aparece.</span></a>
     <a class="tarjeta" data-id="negativos" href="https://claude.ai/code/artifact/64accb95-b841-4826-8df4-d228f3532141" target="_blank" rel="noopener noreferrer"><b>🔻 Existencias negativas</b><span>Los packs de cerveza con la cuenta del reseteo ya hecha, y aparte los errores de captura que sí hay que corregir.</span></a>
+    <a class="tarjeta" data-id="rotacion" href="rotacion.html"><b>⏱️ Rotación y recuperación</b><span>Qué tan rápido trabaja el dinero invertido en cada familia y dónde está congelado.</span></a>
+    <a class="tarjeta" data-id="equilibrio" href="equilibrio.html"><b>⚖️ Punto de equilibrio</b><span>Costos fijos vs variables y cuánto hay que vender para no perder.</span></a>
     <a class="tarjeta" data-id="cero" href="https://claude.ai/code/artifact/2d0d0e9e-93ea-4a01-9482-a74c83526cf2" target="_blank" rel="noopener noreferrer"><b>🚨 Días en cero</b><span>Lo que vuela y aun así tuvo días sin vender: no había. Revisa antes del pedido.</span></a>
     <a class="tarjeta" data-id="noche" href="https://claude.ai/code/artifact/e5165016-d68c-4c85-8098-b5031ff64083" target="_blank" rel="noopener noreferrer"><b>🌙 Precio de noche</b><span>El incremento que le toca a cada producto de noche, contra el que trae hoy.</span></a>
     <a class="tarjeta" data-id="vnoc" href="https://claude.ai/code/artifact/d04c7743-6d9a-4b19-a5f5-7a853d51337d" target="_blank" rel="noopener noreferrer"><b>🌙 Venta nocturna</b><span>La cerveza que se cobra de noche y se teclea de 8 a 10am, cuando ya no trae recargo. Cuánto se va y de qué turno.</span></a>
@@ -381,6 +382,7 @@ window.Reordenar = function(o){
 };
 })();
 </script>
-<script>Reordenar({cont:"#tools",item:"a.tarjeta",clave:"herrOrder_v19",min:2,barra:"fuera",hint:"arrástralas a donde quieras · toca «listo» al terminar"});</script>
+<script>Reordenar({cont:"#tools",item:"a.tarjeta",clave:"herrOrder_v20",min:2,barra:"fuera",hint:"arrástralas a donde quieras · toca «listo» al terminar"});</script>
+<script>window.addEventListener("load",function(){var h=location.hash.slice(1).split("~")[0];if(!h||h=="inv")return;var e=document.getElementById(h);if(!e)return;var t=e.closest(".card")||e;var ir=function(){t.scrollIntoView({block:"start"});};setTimeout(ir,250);setTimeout(ir,900);});if(location.hash)try{history.scrollRestoration="manual";}catch(e){}</script>
 </body>
 </html>
