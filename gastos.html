@@ -197,7 +197,7 @@ footer a{color:var(--acc);}
 <div class="wrap">
   <header>
     <h1>💸 Gastos operativos — Tienda</h1>
-    <p>Corte del 10 de diciembre 2026 · solo gastos del negocio (sin personales ni mercancía) · usa los filtros</p><p class="libro-linea" style="margin:3px 0 0;font-size:12px;color:var(--sub)">📕 Libro capturado hasta el <b style="white-space:nowrap">8 de diciembre</b> · <span style="white-space:nowrap">guardado 9 dic 12:13</span></p>
+    <p>Corte del 10 de diciembre 2026 · solo gastos del negocio (sin personales ni mercancía) · usa los filtros</p><p class="libro-linea" style="margin:3px 0 0;font-size:12px;color:var(--sub)">📕 Libro capturado hasta el <b style="white-space:nowrap">8 de diciembre</b> · <span style="white-space:nowrap">guardado 10 dic 06:00</span></p>
   </header>
   <div class="filtros" id="fAnio"><span class="lbl">Año</span></div>
   <div class="filtros" id="fMes"><span class="lbl">Mes</span></div>
@@ -333,8 +333,11 @@ function idxFlat(a,m){return FLAT.findIndex(x=>x[0]===a&&x[1]===m);}
 // Botones «En el mes / Acumulado» y «En pesos / % de la venta», y el RUBRO (todo el gasto o uno solo;
 // también se elige tocando 📈 en «¿En qué se fue?»). No depende de los filtros de año/mes: siempre trae
 // todos los años; el mes elegido arriba sale sombreado. El mes en curso va punteado (aún no está completo).
-const COLA=["#2a78d6","#eb6834","#898781","#e34948","#1baf7a","#6250d6","#eda100"];   // = Ventas
+// 10-dic-2026 (Marco): 2023 gris, 2024 verde, 2025 azul, 2026 rojo; luego morado, ámbar, naranja.
+const COLA=["#898781","#1baf7a","#2a78d6","#e34948","#6250d6","#eda100","#eb6834"];   // = Ventas
 const colA=a=>COLA[Math.abs(+a-2023)%COLA.length];
+// el año en curso va fuerte y grueso; los anteriores, transparentes (Marco 10-dic)
+const opA=a=>(+a===Math.max(...anios.map(Number))?1:.7);
 let LV="m", LU="p", LR="";   // ver: m=en el mes / a=acumulado · en: p=pesos / v=% venta · rubro ("" = todo)
 const RUBROS=(()=>{const t={}; anios.forEach(a=>mesesDe(a).forEach(m=>{const M=G.gc[a][m]; for(const k in M)t[k]=(t[k]||0)+M[k];}));
   return Object.entries(t).filter(x=>x[1]>0).sort((x,y)=>y[1]-x[1]).map(x=>x[0]);})();
@@ -367,18 +370,18 @@ function lineG(){
   for(let t=bot;t<=top+1e-6;t+=paso){ const y=yOf(t);
     svg+='<line class="lgrid" x1="'+PL+'" y1="'+y.toFixed(1)+'" x2="'+(W-PR)+'" y2="'+y.toFixed(1)+'"/><text class="lt" x="'+(PL-5)+'" y="'+(y+4).toFixed(1)+'" text-anchor="end">'+fmtLk(t)+'</text>'; }
   if(LU==="v"&&!LR){ const y=yOf(G.meta*100); svg+='<line x1="'+PL+'" y1="'+y.toFixed(1)+'" x2="'+(W-PR)+'" y2="'+y.toFixed(1)+'" stroke="#c0392b" stroke-width="1.2" stroke-dasharray="3 3"/>'; }
-  S.forEach(x=>{
+  S.forEach(x=>{ svg+='<g opacity="'+opA(x.a)+'">';
     for(let i=1;i<12;i++){ const v0=x.v[i-1], v1=x.v[i]; if(v0===null||v1===null)continue;
       const dash=esParcial(x.a,String(i+1))?' stroke-dasharray="5 4"':'';
-      svg+='<line x1="'+xOf(i-1).toFixed(1)+'" y1="'+yOf(v0).toFixed(1)+'" x2="'+xOf(i).toFixed(1)+'" y2="'+yOf(v1).toFixed(1)+'" stroke="'+x.c+'" stroke-width="2" stroke-linecap="round"'+dash+'/>'; }
+      svg+='<line x1="'+xOf(i-1).toFixed(1)+'" y1="'+yOf(v0).toFixed(1)+'" x2="'+xOf(i).toFixed(1)+'" y2="'+yOf(v1).toFixed(1)+'" stroke="'+x.c+'" stroke-width="'+(opA(x.a)<1?1.8:2.8)+'" stroke-linecap="round"'+dash+'/>'; }
     x.v.forEach((v,i)=>{ if(v===null)return; const parc=esParcial(x.a,String(i+1));
       svg+='<circle cx="'+xOf(i).toFixed(1)+'" cy="'+yOf(v).toFixed(1)+'" r="3.6" fill="'+(parc?'var(--card)':x.c)+'" stroke="'+(parc?x.c:'var(--card)')+'" stroke-width="'+(parc?2:1.2)+'"/>'; });
-  });
+  svg+='</g>'; });
   MES.slice(1).forEach((n,i)=>{ svg+='<text class="lt" x="'+xOf(i).toFixed(1)+'" y="'+(H-6)+'" text-anchor="middle">'+n+'</text>'; });
   for(let i=0;i<12;i++) svg+='<rect class="lhit" data-m="'+(i+1)+'" x="'+(PL+i*cw).toFixed(1)+'" y="0" width="'+cw.toFixed(1)+'" height="'+H+'"/>';
   svg+='</svg>';
   cont.innerHTML=svg;
-  cont.parentNode.querySelector(".yleg").innerHTML=S.map(x=>'<span><i style="background:'+x.c+'"></i>'+x.a+'</span>').join("");
+  cont.parentNode.querySelector(".yleg").innerHTML=S.map(x=>'<span style="opacity:'+(opA(x.a)<1?.8:1)+'"><i style="background:'+x.c+'"></i>'+x.a+'</span>').join("");
   cont.querySelector("svg").onclick=e=>{ const h=e.target.closest(".lhit"); if(h) tipG(cont,h.dataset.m,S,xOf(+h.dataset.m-1)/W); else cierraG(); };
   $("nLin").innerHTML=(LR?'Solo <b>'+LR+'</b>. ':'Todo el gasto operativo. ')+
     (LU==="v"?'En <b>% de la venta</b>: cuánto se fue por cada $100 vendidos'+(!LR?' (raya roja = meta '+Math.round(G.meta*100)+'%)':'')+'. ':'')+
